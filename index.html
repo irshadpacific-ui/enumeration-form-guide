@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECI Master Enumeration Form</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght=400;500;600;700&display=swap');
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --navy: #1e3a8a;
+            --border: #94a3b8;
+            --text: #1e2a38;
+            --bg-label: #f0f6ff;
+            --hint-color: #6b7280;
+        }
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background: #e8eef6;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 12px;
+            font-size: 13.5px;
+        }
+        .selector-container {
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 2px solid var(--navy);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .selector-container label {
+            font-weight: 700;
+            color: var(--navy);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .selector-container select {
+            width: 100%;
+            padding: 8px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            background-color: #fff;
+            color: var(--navy);
+            cursor: pointer;
+        }
+        .page {
+            background: #fff;
+            width: 100%;
+            max-width: 900px;
+            border: 2px solid #000;
+            overflow: hidden;
+            box-shadow: 0 4px 32px rgba(26,58,92,0.13);
+            padding: 12px 14px;
+        }
+        .header {
+            text-align: center;
+            padding: 2px 0 6px 0;
+        }
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .header .condition-banner {
+            background: #fff7c2;
+            border: 1.2px solid #000;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 4px 8px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+        .blo-bar {
+            padding: 4px 2px;
+        }
+        .blo-line {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .blo-line input {
+            flex: 1;
+        }
+        table.eci-table {
+            width: 100%;
+            border-collapse: collapse !important;
+            table-layout: fixed;
+            border: 1.2px solid #000 !important;
+        }
+        table.eci-table td, table.eci-table th {
+            border: 1.2px solid #000 !important;
+            padding: 4px 6px;
+            vertical-align: top;
+            font-size: 0.78rem;
+        }
+        .info-table td {
+            border: 1.2px solid #000 !important;
+        }
+        .info-line {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+        .info-line:last-child {
+            margin-bottom: 0;
+        }
+        .info-line .lbl {
+            font-weight: 700;
+            white-space: nowrap;
+            font-size: 0.78rem;
+        }
+        .info-line input {
+            flex: 1;
+            min-width: 0;
+        }
+        .photo-col {
+            text-align: center;
+        }
+        .photo-col .lbl-top {
+            font-weight: 700;
+            font-size: 0.78rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .photo-slot {
+            width: 100%;
+            height: 72px;
+            border: 1.2px dashed #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 0.65rem;
+            background: #fafafa;
+        }
+        .core-table td.lbl-cell {
+            width: 36%;
+            font-weight: 700;
+            background: var(--bg-label);
+            border: 1.2px solid #000 !important;
+        }
+        .core-table td.val-cell {
+            width: 64%;
+            border: 1.2px solid #000 !important;
+        }
+        .dynamic-hint {
+            font-size: 0.66rem;
+            color: var(--hint-color);
+            font-style: italic;
+            display: block;
+            margin-top: 1px;
+        }
+        .dob-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .dob-boxes {
+            display: flex;
+            gap: 4px;
+        }
+        .dob-boxes input {
+            width: 23px;
+            height: 23px;
+            text-align: center;
+            padding: 2px;
+            font-weight: 700;
+            border: 1px solid var(--border);
+        }
+        .dob-sep {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            padding: 0 1px;
+        }
+        .dob-picker-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .dob-picker-wrapper label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        input.dob-date-input {
+            width: 120px;
+            padding: 2px 4px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+        }
+        .compare-table {
+            margin-top: 6px;
+        }
+        .compare-table > td {
+            width: 50%;
+            padding: 5px;
+            border: 1.2px solid #000 !important;
+        }
+        .table-heading {
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+        .sub-line {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-bottom: 4px;
+            font-size: 0.76rem;
+        }
+        .sub-line .lbl {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .sub-line input {
+            flex: 1;
+            min-width: 10px;
+        }
+        table.mini-table {
+            width: 100%;
+            border-collapse: collapse !important;
+            margin-top: 4px;
+            border: 1.2px solid #000 !important;
+        }
+        table.mini-table th, table.mini-table td {
+            border: 1.2px solid #000 !important;
+            padding: 3px 4px;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+        table.mini-table th {
+            font-weight: 700;
+            background: var(--bg-label);
+        }
+        table.mini-table input {
+            text-align: center;
+            font-size: 0.7rem;
+            border: none;
+        }
+        .declaration {
+            padding: 5px 2px;
+            font-size: 0.74rem;
+            line-height: 1.35;
+        }
+        .declaration p {
+            margin-bottom: 2px;
+        }
+        .sig-section {
+            padding: 6px 2px 0 2px;
+            font-size: 0.76rem;
+        }
+        .sig-line-right {
+            text-align: right;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .sig-line-left {
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .sig-line-right-final {
+            text-align: right;
+            font-weight: 700;
+        }
+        .credit-footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #475569;
+            padding: 6px 0 0 0;
+            font-weight: 600;
+            border-top: 1px dashed #cbd5e1;
+            margin-top: 8px;
+        }
+        .disclaimer-text {
+            color: #dc2626;
+            display: inline-block;
+            margin-left: 4px;
+        }
+        input[type="text"] {
+            width: 100%;
+            font-family: inherit;
+            font-size: 0.8rem;
+            padding: 2px 4px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            outline: none;
+            background: #fff;
+        }
+        input[type="text"]:focus {
+            border-color: var(--navy);
+        }
+        input[readonly] {
+            background: #f1f5f9;
+            color: #555;
+        }
+        .footer {
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            background: var(--bg-label);
+            border-top: 1.5px solid var(--border);
+            width: 100%;
+            max-width: 900px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+        .btn {
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 6px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-save { background: var(--navy); color: #fff; }
+        .btn-clear { background: #e2e8f0; color: #334155; }
+        .btn-print { background: #16a34a; color: #fff; }
+
+        /* ── PRINT OPTIMIZATION ── */
+        @media print {
+            @page {
+                size: A4;
+                margin: 5mm 6mm;
+            }
+            .selector-container, .footer, .dob-picker-wrapper {
+                display: none !important;
+            }
+            body {
+                background: #fff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 12.5px !important;
+            }
+            .page {
+                border: none !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+            }
+            .dynamic-hint {
+                display: none !important;
+            }
+            table.eci-table, table.mini-table {
+                page-break-inside: avoid;
+                width: 100% !important;
+                border-collapse: collapse !important;
+                border: 1.2px solid #000 !important;
+            }
+            tr {
+                page-break-inside: avoid;
+            }
+            .header {
+                padding: 2px 0 4px 0 !important;
+            }
+            .header h1 { font-size: 1.25rem !important; }
+            .header p { font-size: 0.95rem !important; }
+            .header .condition-banner {
+                background: #fff !important;
+                font-size: 0.84rem !important;
+                padding: 3px 8px !important;
+                margin-top: 3px !important;
+            }
+            .blo-bar { padding: 2px 1px 3px 1px !important; }
+            .blo-line { font-size: 0.9rem !important; margin-bottom: 2px !important; }
+
+            table.eci-table td, table.eci-table th {
+                padding: 4.5px 6px !important;
+                font-size: 0.86rem !important;
+                border: 1.2px solid #000 !important;
+            }
+            .info-line { margin-bottom: 3px !important; }
+            .info-line .lbl { font-size: 0.86rem !important; }
+            .photo-col .lbl-top { font-size: 0.82rem !important; }
+            .photo-slot { height: 64px !important; }
+            .core-table td.lbl-cell, .core-table td.val-cell { font-size: 0.86rem !important; }
+            .dob-boxes input { border: 1.2px solid #000 !important; width: 22px !important; height: 22px !important; font-size: 0.84rem !important; background: transparent !important;}
+            .table-heading { font-size: 0.82rem !important; margin-bottom: 4px !important; }
+            .sub-line { font-size: 0.84rem !important; margin-bottom: 3.5px !important; gap: 4px !important; display: flex !important; }
+
+            table.mini-table th, table.mini-table td {
+                padding: 2px 3px !important;
+                font-size: 0.8rem !important;
+                border: 1.2px solid #000 !important;
+            }
+            .compare-table > td { padding: 4px !important; }
+            .declaration { padding: 4px 2px !important; font-size: 0.8rem !important; line-height: 1.35 !important; }
+            .declaration p { margin-bottom: 2px !important; }
+            .sig-section { padding: 4px 2px 0 2px !important; font-size: 0.82rem !important; }
+            .sig-line-right { margin-bottom: 14px !important; }
+            .sig-line-left { margin-bottom: 16px !important; }
+
+            .credit-footer { font-size: 0.72rem !important; color: #222 !important; padding: 6px 0 0 0 !important; margin-top: 6px !important; border-top: 1px dashed #cbd5e1 !important;}
+            .disclaimer-text { color: #000 !important; font-weight: bold !important; }
+
+            input[type="text"] {
+                border: none !important;
+                border-bottom: 1.2px solid #333 !important;
+                border-radius: 0 !important;
+                padding: 0 1px !important;
+                font-weight: 700 !important;
+                background: transparent !important;
+                display: inline-block !important;
+                width: 100% !important;
+            }
+            .sub-line input[type="text"] {
+                flex: 1 !important;
+                width: auto !important;
+            }
+            table.mini-table input { border: none !important; }
+            input[readonly] { background: transparent !important; color: #444 !important; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="selector-container">
+        <label for="formTypeSelector">📋 योग्य गणना फॉर्म प्रकार निवडा (Select Form Type):</label>
+        <select id="formTypeSelector" onchange="updateFormMode()">
+            <option value="type1">प्रकार १: मतदार २००२ व २०२५ या दोन्ही मतदार यादी मध्ये आहे</option>
+            <option value="type2">प्रकार २: नाव २०२५ च्या मतदार यादी मध्ये आहे परंतु २००२ च्या यादीत नाही</option>
+            <option value="type3">प्रकार ३: विवाहित महिला (नाव २०२५ यादीत आहे, परंतु आई-वडील/आजोबांचे नाव माहेरी आहे)</option>
+        </select>
+    </div>
+
+    <div class="page" id="mainFormPage">
+        <div class="header">
+            <h1>भारतीय निवडणूक आयोग</h1>
+            <p>गणना फॉर्म (Enumeration Form)</p>
+            <div class="condition-banner" id="bannerText">हा फॉर्म त्यांनी भरायचा आहे ज्या मतदारांचे नाव 2002 व 2025 या दोन्ही मतदार यादी मध्ये आहे</div>
+        </div>
+
+        <div class="blo-bar">
+            <div class="blo-line"><span class="lbl">BLO चे नाव:</span><input type="text" id="blo_name"></div>
+            <div class="blo-line"><span class="lbl">संपर्क क्रमांक:</span><input type="text" id="blo_contact"></div>
+        </div>
+
+        <table class="eci-table info-table">
+            <colgroup>
+                <col style="width:24%"><col style="width:36%"><col style="width:13.3%"><col style="width:13.3%"><col style="width:13.4%">
+            </colgroup>
+            <tr>
+                <td>
+                    <div class="info-line"><span class="lbl">मतदाराचे नाव:</span><input type="text" id="voter_name"></div>
+                    <div class="info-line"><span class="lbl">EPIC No.</span><input type="text" id="voter_epic"></div>
+                    <div class="info-line"><span class="lbl">पत्ता:</span><input type="text" id="voter_address"></div>
+                </td>
+                <td>
+                    <div class="info-line"><span class="lbl">अनु क्रमांक:</span><input type="text" id="sr_num"></div>
+                    <div class="info-line"><span class="lbl">यादी भाग क्रमांक:</span><input type="text" id="list_part_num"></div>
+                    <div class="info-line"><span class="lbl">विधानसभेचे नाव:</span><input type="text" id="ac_name"></div>
+                    <div class="info-line"><span class="lbl">लोकसभेचे नाव:</span><input type="text" id="pc_name"></div>
+                    <div class="info-line"><span class="lbl">राज्य:</span><input type="text" id="voter_state" value="महाराष्ट्र"></div>
+                </td>
+                <td class="photo-col"><span class="lbl-top">QR कोड</span><div class="photo-slot">QR Code</div></td>
+                <td class="photo-col"><span class="lbl-top">जुनी फोटो</span><div class="photo-slot">Pre-printed</div></td>
+                <td class="photo-col"><span class="lbl-top">सध्याची फोटो</span><div class="photo-slot">Affix Photo</div></td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 4px;"></div>
+
+        <table class="eci-table core-table">
+            <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
+            <tr>
+                <td class="lbl-cell">जन्म दिनांक (DD/MM/YYYY)</td>
+                <td class="val-cell">
+                    <div class="dob-container">
+                        <div class="dob-boxes">
+                            <input type="text" maxlength="1" class="dob-d" id="dd1">
+                            <input type="text" maxlength="1" class="dob-d" id="dd2">
+                            <span class="dob-sep">/</span>
+                            <input type="text" maxlength="1" class="dob-m" id="mm1">
+                            <input type="text" maxlength="1" class="dob-m" id="mm2">
+                            <span class="dob-sep">/</span>
+                            <input type="text" maxlength="1" class="dob-y" id="yy1">
+                            <input type="text" maxlength="1" class="dob-y" id="yy2">
+                            <input type="text" maxlength="1" class="dob-y" id="yy3">
+                            <input type="text" maxlength="1" class="dob-y" id="yy4">
+                        </div>
+                        <div class="dob-picker-wrapper">
+                            <label for="dob_picker">तारीख निवडा:</label>
+                            <input type="date" id="dob_picker" class="dob-date-input" onchange="syncDatePickerToBoxes()">
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl-cell">आधार क्रमांक : (ऐच्छिक)</td>
+                <td class="val-cell">
+                    <input type="text" id="aadhaar" placeholder="१२ अंकी आधार नंबर">
+                    <span class="dynamic-hint" id="h_aadhaar">१२ अंकी आधार नंबर लिहा (वैकल्पिक)</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl-cell">दूरध्वनी क्रमांक : (मोबाईल न.)</td>
+                <td class="val-cell">
+                    <input type="text" id="mobile">
+                    <span class="dynamic-hint" id="h_mobile">मतदार स्वतःचा किंवा परिवारातील सदस्यांचा मो.नं. लिहा</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl-cell">वडील/पालकाचे नाव</td>
+                <td class="val-cell">
+                    <input type="text" id="father_name">
+                    <span class="dynamic-hint" id="h_father_name">मतदाराने आपल्या वडिलांचे नाव लिहावे</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl-cell">वडील/पालकाचे EPIC No. (उपलब्ध असल्यास)</td>
+                <td class="val-cell">
+                    <input type="text" id="father_epic">
+                    <span class="dynamic-hint" id="h_father_epic">वडिलांचा इपिक नंबर लिहावे जर उपलब्ध असेल</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl-cell">आईचे नाव</td>
+                <td class="val-cell">
+                    <input type="text" id="mother_name">
+                    <span class="dynamic-hint" id="h_mother_name">मतदाराने आपल्या आईचे नाव लिहावे</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl-cell">आईचे EPIC No. (उपलब्ध असल्यास)</td>
+                <td class="val-cell">
+                    <input type="text" id="mother_epic">
+                    <span class="dynamic-hint" id="h_mother_epic">आईचे इपिक नंबर लिहावे जर उपलब्ध असेल</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl-cell">पती किंवा पत्नीचे नाव</td>
+                <td class="val-cell">
+                    <input type="text" id="spouse_name">
+                    <span class="dynamic-hint" id="h_spouse_name">पती किंवा पत्नीचे नाव लिहावे</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl-cell">पती किंवा पत्नीचे EPIC No. (उपलब्ध असल्यास)</td>
+                <td class="val-cell">
+                    <input type="text" id="spouse_epic">
+                    <span class="dynamic-hint" id="h_spouse_epic">पती किंवा पत्नीचे इपिक नंबर लिहावे जर उपलब्ध असेल</span>
+                </td>
+            </tr>
+        </table>
+
+        <table class="eci-table">
+            <tr class="compare-table">
+                <td>
+                    <div class="table-heading">मागील SIR (2002) च्या मतदार यादीतील मतदाराचे तपशील<br>(मतदाराने 2002 नुसार माहिती भरावी)</div>
+                    <div class="sub-line"><span class="lbl">मतदाराचे नाव:</span><input type="text" id="sir_elector_name"></div>
+                    <span class="dynamic-hint" id="h_sir_elector_name">जर मतदाराचे नाव 2002 यादीत असेल तर मतदाराने नाव लिहावे</span>
+                    <div class="sub-line"><span class="lbl">EPIC No. (उपलब्ध असल्यास):</span><input type="text" id="sir_elector_epic"></div>
+                    <span class="dynamic-hint" id="h_sir_elector_epic">इपिक नंबर असेल तर लिहावे</span>
+                    <div class="sub-line"><span class="lbl">नातेवाईकाचे नाव:</span><input type="text" id="sir_rel_name"></div>
+                    <span class="dynamic-hint" id="h_sir_rel_name">आई/वडील/आजी/आजोबा यापैकी कोणा एकाचे नाव लिहा</span>
+                    <div class="sub-line"><span class="lbl">नातेवाईकाशी नाते:</span><input type="text" id="sir_relation" placeholder="वडील / पती"></div>
+                    <div class="sub-line"><span class="lbl">जिल्हा (2002):</span><input type="text" id="sir_district"></div>
+                    <div class="sub-line"><span class="lbl">राज्य (2002):</span><input type="text" id="sir_state"></div>
+                    <div class="sub-line"><span class="lbl">विधानसभेचे नाव:</span><input type="text" id="sir_ac_name"></div>
+                    <table class="mini-table">
+                        <tr><th>विधानसभा क्रमांक</th><th>यादी भाग क्रमांक</th><th>अनु क्रमांक</th></tr>
+                        <tr>
+                            <td><input type="text" id="sir_ac_num"></td>
+                            <td><input type="text" id="sir_part_num"></td>
+                            <td><input type="text" id="sir_sr_num"></td>
+                        </tr>
+                    </table>
+                </td>
+                <td>
+                    <div class="table-heading">मागील रकान्यात ज्या नातेवाईकाचे नाव दिले आहे,त्यांचा तपशील येथे डाव्या बाजुला<br>&larr; लिहलेल्या नातेवाईक ची (2002) च्या मतदार यादी नुसार माहिती भरावी</div>
+                    <div class="sub-line"><span class="lbl">नाव:</span><input type="text" id="ref_rel_name"></div>
+                    <span class="dynamic-hint" id="h_ref_rel_name">डाव्या बाजूस लिहलेल्या नातेवाईकाचे नाव</span>
+                    <div class="sub-line"><span class="lbl">EPIC No. (उपलब्ध असल्यास):</span><input type="text" id="ref_rel_epic"></div>
+                    <span class="dynamic-hint" id="h_ref_rel_epic">वर लिहलेल्या नातेवाईकाचे इपिक नंबर</span>
+                    <div class="sub-line"><span class="lbl">नातेवाईकाचे नाव:</span><input type="text" id="ref_sub_rel_name"></div>
+                    <span class="dynamic-hint" id="h_ref_sub_rel_name">लिहलेल्या नातेवाईकाच्या आई/वडील चे नाव</span>
+                    <div class="sub-line"><span class="lbl">नातेवाईकाशी नाते:</span><input type="text" id="ref_relation" placeholder="वडील / पती"></div>
+                    <div class="sub-line"><span class="lbl">जिल्हा (2002):</span><input type="text" id="ref_district"></div>
+                    <div class="sub-line"><span class="lbl">राज्य (2002):</span><input type="text" id="ref_state"></div>
+                    <div class="sub-line"><span class="lbl">विधानसभेचे नाव:</span><input type="text" id="ref_ac_name"></div>
+                    <table class="mini-table">
+                        <tr><th>विधानसभा क्रमांक</th><th>यादी भाग क्रमांक</th><th>अनु क्रमांक</th></tr>
+                        <tr>
+                            <td><input type="text" id="ref_ac_num"></td>
+                            <td><input type="text" id="ref_part_num"></td>
+                            <td><input type="text" id="ref_sr_num"></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="declaration">
+            <p>१. वरील नमूद मतदाराने स्वतः मी/माझ्या कुटुंबातील सदस्य असल्याच्या नात्याने कोणत्याही अन्य देशाचे नागरिकत्व प्राप्त केलेले नाही.</p>
+            <p>२. मी मतदार यादीत समाविष्ट होण्यासाठी अर्ज करीत आहे आणि वर नमूद केलेले नाव, माझे/माझ्या कुटुंबातील सदस्याचे असल्याने, कोणत्याही अन्य विधानसभा मतदारसंघात किंवा संसदीय मतदारसंघात समाविष्ट नाही.</p>
+            <p>३. मला माहीत आहे की या अर्जाच्या संदर्भात वरील नमूद केलेले विधान किंवा घोषणा जर खोटी असेल, आणि提 ती खोटी असल्याचे मला माहीत असेल किंवा तसे मानण्यास कारण असेल, अथवा तिच्या सत्यतेवर माझा विश्वास नसेल, तर लोकप्रतिनिधित्व अधिनियम, १९५० च्या कलम ३१ अंतर्गत मला एक वर्षापर्यंत कारावास, किंवा दंड, किंवा दोन्ही शिक्षा होऊ शकतात.</p>
+        </div>
+
+        <div class="sig-section">
+            <div class="sig-line-right">मतदार किंवा इतर कोणत्याही प्रौढ कुटुंबीय सदस्याची स्वाक्षरी / डाव्या हाताच्या अंगठ्याचा ठसा (नाते नमूद करावे) दिनांकासह</div>
+            <div class="sig-line-left">बीएलओची घोषणा : मी वरील तपशील मागील SIR मतदार यादी वरून पडताळून घेतले आहेत.</div>
+            <div class="sig-line-right-final">बीएलओची स्वाक्षरी</div>
+        </div>
+
+        <div class="credit-footer">
+            Created by Shaikh Irshad Parbhani
+            <span class="disclaimer-text">| (यह केवल एक प्रैक्टिस फॉर्म है, ECI का ऑफिशियल फॉर्म नहीं है)</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button class="btn btn-save" onclick="saveFormData()">💾 जतन करा / Save</button>
+        <button class="btn btn-clear" onclick="clearFormData()">🔄 रीसेट करा</button>
+        <button class="btn btn-print" onclick="printFormData()">🖨️ प्रिंट करा</button>
+    </div>
+
+    <script>
+        const formConfigs = {
+            type1: {
+                banner: "हा फॉर्म त्यांनी भरायचा आहे ज्या मतदारांचे नाव 2002 व 2025 या दोन्ही मतदार यादी मध्ये आहे",
+                hints: {
+                    sir_elector_name: "जर मतदाराचे नाव 2002 यादीत असेल तर मतदाराने नाव लिहावे",
+                    sir_elector_epic: "इपिक नंबर असेल तर लिहावे",
+                    sir_rel_name: "आई/वडील/आजी/आजोबा यापैकी कोणा एकाचे नाव लिहा",
+                    ref_rel_name: "डाव्या बाजूस लिहलेल्या नातेवाईकाचे नाव",
+                    ref_rel_epic: "वर लिहलेल्या नातेवाईकाचे इपिक नंबर",
+                    ref_sub_rel_name: "लिहलेल्या नातेवाईकाच्या आई/वडील चे नाव"
+                },
+                setup: () => {
+                    enableField('sir_elector_name');
+                    enableField('sir_elector_epic');
+                    enableField('sir_district');
+                    enableField('sir_state');
+                    enableField('sir_ac_name');
+                }
+            },
+            type2: {
+                banner: "हा फॉर्म त्यांनी भरायचा आहे ज्यांचे 2025 च्या मतदार यादी मध्ये नाव आहे परंतु 2002 च्या यादीत नाव नाही",
+                hints: {
+                    sir_elector_name: "रिकामे सोडा (2002 मध्ये नाव नव्हते)",
+                    sir_elector_epic: "रिकामे सोडा",
+                    sir_rel_name: "आई/वडील यापैकी एकाचे नाव लिहा",
+                    ref_rel_name: "आई/वडील यापैकी एकाचे नाव लिहा",
+                    ref_rel_epic: "वर लिहलेल्या नातेवाईकाचे इपिक नंबर",
+                    ref_sub_rel_name: "लिहलेल्या नातेवाईकाच्या आई/वडील चे नाव"
+                },
+                setup: () => {
+                    disableField('sir_elector_name', 'रिकामे सोडा');
+                    disableField('sir_elector_epic', 'रिकामे सोडा');
+                    disableField('sir_district', 'रिकामे सोडा');
+                    disableField('sir_state', 'रिकामे सोडा');
+                    disableField('sir_ac_name', 'रिकामे सोडा');
+                }
+            },
+            type3: {
+                banner: "जर मतदार विवाहित महिला आहे ज्याचे नाव 2025 च्या मतदार यादीत समाविष्ट आहे परंतु तिच्या आई/वडील/आजी/आजोबा चे नाव दुसऱ्या ठिकाणी (माहेरी) समाविष्ट आहे",
+                hints: {
+                    sir_elector_name: "रिकामे सोडा",
+                    sir_elector_epic: "रिकामे सोडा",
+                    sir_rel_name: "महिला मतदाराच्या आई/वडील/आजी/आजोबा पैकी एकाचे नाव लिहा",
+                    ref_rel_name: "आई/वडील/आजी/आजोबा यापैकी एकाचे नाव लिहा",
+                    ref_rel_epic: "वर लिहलेल्या नातेवाईकाचे इपिक नंबर",
+                    ref_sub_rel_name: "वर लिहलेल्या नातेवाईकाच्या आई/वडील चे नाव"
+                },
+                setup: () => {
+                    disableField('sir_elector_name', 'रिकामे सोडा');
+                    disableField('sir_elector_epic', 'रिकामे सोडा');
+                    disableField('sir_district', 'रिकामे सोडा');
+                    disableField('sir_state', 'रिकामे सोडा');
+                    disableField('sir_ac_name', 'रिकामे सोडा');
+                }
+            }
+        };
+
+        function disableField(id, text) {
+            const el = document.getElementById(id);
+            if(el) {
+                el.value = text;
+                el.setAttribute('readonly', 'true');
+            }
+        }
+
+        function enableField(id) {
+            const el = document.getElementById(id);
+            if(el) {
+                el.removeAttribute('readonly');
+                if (el.value === 'रिकामे सोडा') el.value = '';
+            }
+        }
+
+        function updateFormMode() {
+            const selectedType = document.getElementById('formTypeSelector').value;
+            const config = formConfigs[selectedType];
+            document.getElementById('bannerText').innerText = config.banner;
+            for (const [id, hintText] of Object.entries(config.hints)) {
+                const hintEl = document.getElementById('h_' + id);
+                if (hintEl) hintEl.innerText = hintText;
+            }
+            config.setup();
+        }
+
+        function syncDatePickerToBoxes() {
+            const dateVal = document.getElementById('dob_picker').value;
+            if (!dateVal) return;
+
+            const parts = dateVal.split('-');
+            const year = parts[0];
+            const month = parts[1];
+            const day = parts[2];
+
+            document.getElementById('dd1').value = day.charAt(0);
+            document.getElementById('dd2').value = day.charAt(1);
+            document.getElementById('mm1').value = month.charAt(0);
+            document.getElementById('mm2').value = month.charAt(1);
+            document.getElementById('yy1').value = year.charAt(0);
+            document.getElementById('yy2').value = year.charAt(1);
+            document.getElementById('yy3').value = year.charAt(2);
+            document.getElementById('yy4').value = year.charAt(3);
+        }
+
+        document.addEventListener('input', function(e) {
+            if (e.target.matches('.dob-boxes input')) {
+                if (e.target.value.length >= 1) {
+                    const inputs = Array.from(document.querySelectorAll('.dob-boxes input'));
+                    const idx = inputs.indexOf(e.target);
+                    if (idx > -1 && idx < inputs.length - 1) inputs[idx + 1].focus();
+                }
+            }
+        });
+
+        function saveFormData() {
+            const data = { formType: document.getElementById('formTypeSelector').value };
+            document.querySelectorAll('input').forEach((el, i) => {
+                const key = el.id || ('dob_' + i);
+                data[key] = el.value;
+            });
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'enumeration_data_' + Date.now() + '.json';
+            a.click();
+            alert('✅ डेटा सुरक्षित जतन झाला!');
+        }
+
+        function clearFormData() {
+            if (!confirm('सर्व भरलेली माहिती साफ करायची का?')) return;
+            document.querySelectorAll('input').forEach(el => {
+                if (el.id !== 'voter_state') el.value = '';
+            });
+            updateFormMode();
+        }
+
+        function printFormData() {
+            document.querySelectorAll('input').forEach(input => {
+                input.setAttribute('value', input.value);
+            });
+            window.print();
+        }
+
+        window.onload = () => { updateFormMode(); };
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            const k = e.key.toLowerCase();
+            if ( k === 'f12' || (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) || (e.ctrlKey && (k === 'u' || k === 's')) ) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
